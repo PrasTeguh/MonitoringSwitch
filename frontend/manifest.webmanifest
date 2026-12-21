@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "NetSwitch — Network Monitor",
+  "short_name": "NetSwitch",
+  "description": "Monitoring switch dan port jaringan.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fb",
+  "theme_color": "#101827",
+  "icons": [
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
