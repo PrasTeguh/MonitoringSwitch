@@ -21,6 +21,6 @@ No Node.js or React runtime is required.
 
 ## Development status
 
-Planning only. No Android APK or installable build is available yet. The PWA does not perform real SNMP polling at this stage.
+An initial Android project scaffold has been committed: Gradle Kotlin DSL, WebView host, a restricted JavaScript bridge, a foreground-service shell, and SNMP/repository interfaces. This is not yet a working collector: UDP SNMP, secure credential storage, Room persistence, port transition detection, PWA bridge integration, and Android notification permission flow remain to be implemented. No APK has been built or device-tested yet.
 
 See [Android collector architecture](../docs/ANDROID-COLLECTOR.md).
