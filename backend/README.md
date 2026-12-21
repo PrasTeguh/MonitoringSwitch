@@ -1,6 +1,6 @@
 # NetSwitch Backend
 
-This directory is reserved for the Phase 2 Go Monitoring API and SNMP collector. No backend service is deployed yet.
+This directory is reserved for an optional centralized Phase 2 Go Monitoring API and server-side SNMP collector. For the selected single-smartphone direction, the primary collector is planned as a Kotlin Android foreground service under `android/`. No backend service is deployed yet.
 
 ## Runtime direction
 
