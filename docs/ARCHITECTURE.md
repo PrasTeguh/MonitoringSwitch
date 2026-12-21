@@ -12,7 +12,7 @@ This document defines the implementation boundary for real SNMP monitoring. The 
 4. **Storage** — relational database for inventory, credential references, poll snapshots, events, users, and push subscriptions. PostgreSQL is the production target.
 5. **Push delivery** — Web Push using VAPID. Push delivery is optional; persisted events remain the source of truth.
 
-The API and collector may initially run as two processes from one Go codebase. They should be separable for deployment and scaling.
+For a single-phone installation, see [Android-native collector architecture](ANDROID-COLLECTOR.md): a Kotlin foreground service can poll switches locally while the PWA runs in a WebView. A plain browser PWA cannot send arbitrary SNMP UDP packets. The centralized Go API/collector architecture below remains an optional multi-user/server deployment path.
 
 ## Network and trust boundaries
 
