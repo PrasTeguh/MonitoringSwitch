@@ -29,7 +29,9 @@ Open `frontend/index.html` through a local static web server during development.
 - `docs/ARCHITECTURE.md` — backend, collector, network, and security architecture.
 - `docs/API.md` — draft Monitoring API v1 contract.
 - `docs/CSV-FORMAT.md` — safe CSV inventory format.
-- `backend/README.md` — Go backend implementation plan.
+- `android/README.md` — native Android host and collector implementation plan.
+- `docs/ANDROID-COLLECTOR.md` — smartphone-based collector architecture.
+- `backend/README.md` — optional centralized Go backend plan.
 
 ## Security
 
