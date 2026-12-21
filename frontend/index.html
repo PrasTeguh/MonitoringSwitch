@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="NetSwitch — dashboard monitoring switch dan port jaringan.">
+  <title>NetSwitch · Network Monitor</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NetSwitch home"><span class="brand-mark">N</span><span>Net<span class="brand-light">Switch</span><small>NETWORK MONITOR</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-view="switches"><span class="nav-icon">▤</span>Switches <span class="nav-count" id="nav-switch-count">0</span></button>
+        <button class="nav-item" data-view="events"><span class="nav-icon">◷</span>Events</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="live-dot"></span><span>Demo environment</span><span class="version">v0.1.0</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-brand" data-view="dashboard"><span class="brand-mark">N</span> NetSwitch</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="page-crumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="environment"><i></i> DEMO MODE</span><button class="icon-button" id="notification-btn" aria-label="Notifications" title="Notifications">♧</button><div class="avatar" title="Administrator">AD</div></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="page-heading"><div><p class="eyebrow">NETWORK OVERVIEW</p><h1>Dashboard</h1><p class="subheading">Pantau kondisi jaringan Anda dalam satu tampilan.</p></div><div class="heading-meta"><span class="refresh-label"><i class="live-dot"></i> Data simulasi</span><span id="last-updated">Belum diperbarui</span></div></div>
+        <div class="notice"><span class="notice-icon">ⓘ</span><div><strong>Demo environment aktif</strong><p>Data di halaman ini adalah simulasi. Integrasi SNMP akan ditambahkan pada Phase 2.</p></div><button class="notice-close" aria-label="Tutup pemberitahuan">×</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total Switch</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="stat-total">0</div><div class="stat-foot">Perangkat terdaftar</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Switch Online</span><span class="stat-icon green">↗</span></div><div class="stat-value" id="stat-online">0</div><div class="stat-foot"><span class="status-dot up"></span> Berstatus UP</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Switch Offline</span><span class="stat-icon red">↘</span></div><div class="stat-value" id="stat-offline">0</div><div class="stat-foot"><span class="status-dot down"></span> Perlu pemeriksaan</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Port Terpantau</span><span class="stat-icon violet">⌁</span></div><div class="stat-value" id="stat-ports">0</div><div class="stat-foot">Port dalam monitoring</div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel switch-panel"><div class="panel-heading"><div><h2>Switch Overview</h2><p>Status perangkat jaringan</p></div><button class="text-button" data-go="switches">Lihat semua <span>→</span></button></div><div id="dashboard-switch-list" class="switch-list"></div></section>
+          <section class="panel health-panel"><div class="panel-heading"><div><h2>Port Health</h2><p>Ringkasan status interface</p></div><span class="mini-tag">LIVE DEMO</span></div><div class="health-content"><div class="donut" id="port-donut"><div><strong id="port-up-percent">0%</strong><span>Port UP</span></div></div><div class="health-legend"><div><i class="legend-dot up"></i><span>UP</span><strong id="port-up">0</strong></div><div><i class="legend-dot down"></i><span>DOWN</span><strong id="port-down">0</strong></div><div><i class="legend-dot unknown"></i><span>UNKNOWN</span><strong id="port-unknown">0</strong></div></div></div><div class="health-foot">Status port berdasarkan data contoh</div></section>
+        </div>
+        <section class="panel events-panel"><div class="panel-heading"><div><h2>Recent Events</h2><p>Aktivitas jaringan terbaru</p></div><button class="text-button" data-go="events">Semua event <span>→</span></button></div><div class="table-wrap"><table><thead><tr><th>EVENT</th><th>DEVICE</th><th>TIME</th><th>STATUS</th></tr></thead><tbody id="dashboard-events"></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="view-switches">
+        <div class="page-heading"><div><p class="eyebrow">DEVICE INVENTORY</p><h1>Switches</h1><p class="subheading">Kelola perangkat dan daftar switch jaringan.</p></div><button class="primary-button" id="add-switch-btn">＋ Tambah Switch</button></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="switch-search" type="search" placeholder="Cari nama atau IP switch..."></label><div class="toolbar-actions"><button class="secondary-button" id="import-btn">↑ Import CSV</button><button class="secondary-button" id="export-btn">↓ Export CSV</button><input type="file" id="csv-file" accept=".csv,text/csv" hidden></div></div>
+        <section class="panel inventory-panel"><div class="panel-heading"><div><h2>Daftar Perangkat</h2><p id="inventory-count">0 perangkat</p></div><span class="mini-tag">INVENTORY</span></div><div class="table-wrap"><table><thead><tr><th>NAMA PERANGKAT</th><th>IP ADDRESS</th><th>LOKASI</th><th>STATUS</th><th>PORT</th><th></th></tr></thead><tbody id="switch-table"></tbody></table></div><div class="empty-state" id="switch-empty" hidden>Belum ada switch. Tambahkan perangkat atau import CSV.</div></section>
+      </section>
+
+      <section class="view" id="view-events">
+        <div class="page-heading"><div><p class="eyebrow">ACTIVITY LOG</p><h1>Events</h1><p class="subheading">Riwayat perubahan status perangkat dan port.</p></div><span class="mini-tag">EVENT HISTORY</span></div>
+        <section class="panel"><div class="panel-heading"><div><h2>Event Terbaru</h2><p>Catatan aktivitas monitoring</p></div></div><div id="events-list" class="event-list"></div></section>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="subheading">Pengaturan aplikasi NetSwitch.</p></div></div>
+        <section class="panel settings-panel"><div class="setting-row"><div><strong>Mode aplikasi</strong><p>Frontend PWA · HTML, CSS, JavaScript native</p></div><span class="setting-value">Native Web</span></div><div class="setting-row"><div><strong>Status koneksi API</strong><p>Backend monitoring belum dikonfigurasi.</p></div><span class="status-pill unknown">Belum terhubung</span></div><div class="setting-row"><div><strong>Interval polling</strong><p>Akan diatur oleh Monitoring Agent pada Phase 2.</p></div><span class="setting-value">—</span></div><div class="setting-row"><div><strong>Notifikasi browser</strong><p>Notifikasi push membutuhkan backend dan izin browser.</p></div><button class="secondary-button" id="enable-notifications">Aktifkan izin</button></div><div class="setting-row"><div><strong>Data demo</strong><p>Reset data lokal ke data contoh awal.</p></div><button class="danger-button" id="reset-demo">Reset demo</button></div></section>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation"><button class="active" data-view="dashboard"><span>▦</span>Home</button><button data-view="switches"><span>▤</span>Switch</button><button data-view="events"><span>◷</span>Events</button><button data-view="settings"><span>⚙</span>Settings</button></nav>
+
+  <dialog id="switch-dialog" class="modal"><form id="switch-form"><div class="modal-heading"><div><p class="eyebrow">DEVICE INVENTORY</p><h2 id="dialog-title">Tambah Switch</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Tutup">×</button></div><input type="hidden" id="switch-id"><label>Nama Switch<input id="switch-name" required maxlength="60" placeholder="Contoh: SW-Core-01"></label><div class="form-grid"><label>IP Address / Hostname<input id="switch-host" required placeholder="192.168.1.1"></label><label>Lokasi<input id="switch-location" placeholder="Server Room"></label></div><div class="form-grid"><label>SNMP Version<select id="switch-version"><option value="v2c">SNMP v2c</option><option value="v3">SNMP v3</option></select></label><label>SNMP Port<input id="switch-port" type="number" min="1" max="65535" value="161" required></label></div><label>Vendor / Model <span class="optional">(opsional)</span><input id="switch-vendor" placeholder="Cisco, MikroTik, Huawei..."></label><p class="form-note">Demo UI tidak menyimpan community atau secret SNMP. Kredensial akan dikelola secara aman oleh backend.</p><div class="modal-actions"><button type="button" class="secondary-button" id="cancel-dialog">Batal</button><button type="submit" class="primary-button">Simpan Switch</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
