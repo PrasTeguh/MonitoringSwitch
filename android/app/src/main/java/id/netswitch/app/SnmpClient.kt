@@ -1,5 +1,7 @@
 package id.netswitch.app
 
+package id.netswitch.app
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -86,7 +88,7 @@ class UdpSnmpV2cClient(
             val response = exchange(socket, community, cursor)
             val binding = response.bindings.singleOrNull()
                 ?: throw SnmpProtocolException("SNMP response must contain one variable binding.")
-            if (!binding.oid.startsWith(columnOid) || binding.oid.size <= columnOid.size) {
+            if (binding.oid.size <= columnOid.size || binding.oid.take(columnOid.size) != columnOid) {
                 return values
             }
             if (binding.value.tag == TAG_END_OF_MIB_VIEW ||
