@@ -26,7 +26,10 @@ Open `frontend/index.html` through a local static web server during development.
 
 - `PRD.md` — product requirements.
 - `frontend/` — installable PWA UI.
-- `docs/` — architecture and API documentation (to be added).
+- `docs/ARCHITECTURE.md` — backend, collector, network, and security architecture.
+- `docs/API.md` — draft Monitoring API v1 contract.
+- `docs/CSV-FORMAT.md` — safe CSV inventory format.
+- `backend/README.md` — Go backend implementation plan.
 
 ## Security
 
