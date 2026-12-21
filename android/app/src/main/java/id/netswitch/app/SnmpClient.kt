@@ -89,14 +89,14 @@ class UdpSnmpV2cClient(
             if (!binding.oid.startsWith(columnOid) || binding.oid.size <= columnOid.size) {
                 return values
             }
-            val index = binding.oid.last()
-            if (index <= 0 || values.containsKey(index)) {
-                throw SnmpProtocolException("Invalid or repeated IF-MIB index.")
-            }
             if (binding.value.tag == TAG_END_OF_MIB_VIEW ||
                 binding.value.tag == TAG_NO_SUCH_OBJECT ||
                 binding.value.tag == TAG_NO_SUCH_INSTANCE) {
                 return values
+            }
+            val index = binding.oid.last()
+            if (index <= 0 || values.containsKey(index)) {
+                throw SnmpProtocolException("Invalid or repeated IF-MIB index.")
             }
             values[index] = binding.value
             cursor = binding.oid
